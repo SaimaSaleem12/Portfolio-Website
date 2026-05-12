@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+:root {
+  color-scheme: dark;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 96px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -8%,  rgba(167,139,250,0.18), transparent),
+    radial-gradient(ellipse 60% 45% at 92% 55%,  rgba(244,114,182,0.13), transparent),
+    radial-gradient(ellipse 55% 40% at  0% 75%,  rgba(124,58,237,0.10),  transparent),
+    linear-gradient(rgba(255,255,255,0.016) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.016) 1px, transparent 1px),
+    #05040f;
+  background-size: auto, auto, auto, 48px 48px, 48px 48px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: #05040f; }
+::-webkit-scrollbar-thumb {
+  background: rgba(167,139,250,0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(167,139,250,0.7); }
+
+::selection {
+  background: rgba(167,139,250,0.35);
+  color: #fff;
+}
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  z-index: 100;
+  background: linear-gradient(to right, #a78bfa, #f472b6);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+
+.animate-marquee  { animation: marquee  28s linear     infinite; }
+.animate-float    { animation: float     5s ease-in-out infinite; }
+.animate-shimmer  {
+  background: linear-gradient(90deg, transparent 30%, rgba(167,139,250,0.18) 50%, transparent 70%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
